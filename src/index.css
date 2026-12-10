@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #111111;
+  --clay: #C0603A;
+  --forest: #2F6B3D;
+  --lime: #D2E34B;
+  --bg: #F4F4F1;
+  --bg-sand: #E9E2D5;
+  --surface: #FFFFFF;
+  --surface-alt: #E6EDE3;
+  --text: #111111;
+  --text-muted: #6B6F6A;
+  --border: #E0E0D8;
+  --success: #2E9E5B;
+  --warning: #F2A93B;
+  --danger: #D64545;
+  --info: #5B9BD5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--text);
+    background-color: var(--bg);
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px var(--lime);
+  }
+}
+
+.card-shadow {
+  box-shadow: 0 6px 20px rgba(17, 17, 17, 0.06);
+}
+
+.card-shadow-hover {
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+}
+
+.card-shadow-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px rgba(17, 17, 17, 0.14);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
